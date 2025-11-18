@@ -15,7 +15,8 @@ RECIPIENT_ADDRESS = os.getenv("RECIPIENT_ADDRESS")
 NUM_TRANSACTIONS = 100
 SEND_AMOUNT_M = 0.01
 GAS_LIMIT = 21000
-DELAY_SECONDS = 20
+MIN_DELAY_SECONDS = 15  # 최소 대기 시간 (초)
+MAX_DELAY_SECONDS = 25  # 최대 대기 시간 (초)
 
 w3 = Web3(Web3.HTTPProvider(MEMECORE_RPC_URL))
 
@@ -94,11 +95,14 @@ for i in range(NUM_TRANSACTIONS):
         else:
             print("❌ 거래는 마이닝되었으나 실패 상태입니다.")
 
-        time.sleep(DELAY_SECONDS)
+        random_delay = random.uniform(MIN_DELAY_SECONDS, MAX_DELAY_SECONDS)
+        print(f"😴 다음 거래까지 {random_delay:.2f}초 동안 대기합니다.")
+        time.sleep(random_delay)
 
     except Exception as e:
         print(f"❌ 거래 #{i + 1} 전송 중 오류 발생: {e}")
         time.sleep(5)
         continue
+
 
 print("\n🎉 자동 전송 작업 완료.")
