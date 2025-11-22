@@ -1,3 +1,4 @@
+import random
 import os
 import time
 from dotenv import load_dotenv
@@ -106,3 +107,4 @@ for i in range(NUM_TRANSACTIONS):
 
 
 print("\n🎉 자동 전송 작업 완료.")
+
